@@ -1,0 +1,1089 @@
+/* ==========================================================================
+   Emerald Garden Nikah — Mobile-First Stylesheet (320px to Desktop)
+   Palette:
+     Emerald      #0E4D40
+     Ivory        #F8F4E9
+     Antique Gold #B99A5B
+     Blush        #E7C3B5
+   ========================================================================== */
+
+:root {
+  --emerald: #0E4D40;
+  --emerald-deep: #09362D;
+  --emerald-soft: #166252;
+  --ivory: #F8F4E9;
+  --ivory-pure: #FCF9F2;
+  --gold: #B99A5B;
+  --gold-bright: #D4B878;
+  --gold-soft: rgba(185, 154, 91, 0.35);
+  --blush: #E7C3B5;
+  --blush-soft: rgba(231, 195, 181, 0.22);
+  --ink: #17352E;
+  --ink-muted: #46615A;
+
+  --font-arabic: "Amiri", "Traditional Arabic", serif;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --shadow-card: 0 12px 28px rgba(7, 36, 30, 0.24);
+  --radius-arch-top: 50% 50% 18px 18px / 76px 76px 18px 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--emerald);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23B99A5B' stroke-width='0.8' opacity='0.14'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23B99A5B' stroke-width='0.8' opacity='0.14'/%3E%3Ccircle cx='32' cy='32' r='3' fill='none' stroke='%23E7C3B5' stroke-width='0.7' opacity='0.14'/%3E%3C/svg%3E");
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+body.is-locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  padding: 0.7rem 1rem;
+  background: var(--ivory);
+  color: var(--emerald-deep);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   Persistent Audio Mute Button
+   ========================================================================== */
+.mute-btn {
+  position: fixed;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  background: var(--emerald-deep);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.mute-btn:hover,
+.mute-btn:focus-visible {
+  background: var(--emerald-soft);
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+.mute-btn:active {
+  transform: scale(0.96);
+}
+
+.mute-btn__icon {
+  display: inline-flex;
+  color: var(--gold-bright);
+}
+
+/* ==========================================================================
+   1. OPENING: Carved Lattice Archway
+   ========================================================================== */
+.opening-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(6rem, 19vh, 9.5rem) 1rem 3.5rem;
+  background: radial-gradient(circle at 50% 42%, #135c4d 0%, #082f27 82%);
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+.opening-overlay.is-dismissed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.opening-doors {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.arch-door {
+  width: 50%;
+  height: 100%;
+  background-color: #082F27;
+  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+.arch-door--left {
+  border-right: 1px solid rgba(185, 154, 91, 0.38);
+  background-image:
+    radial-gradient(circle at 100% 54%, rgba(22, 102, 84, 0.62) 0%, rgba(14, 77, 64, 0.38) 46%, rgba(6, 33, 27, 0.9) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Crect x='14' y='14' width='28' height='28' fill='none' stroke='%23B99A5B' stroke-width='0.9' opacity='0.22'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)' fill='none' stroke='%23D4B878' stroke-width='0.9' opacity='0.22'/%3E%3Ccircle cx='28' cy='28' r='4.5' fill='none' stroke='%23E7C3B5' stroke-width='0.8' opacity='0.2'/%3E%3Ccircle cx='0' cy='0' r='1.8' fill='%23D4B878' opacity='0.2'/%3E%3Ccircle cx='56' cy='0' r='1.8' fill='%23D4B878' opacity='0.2'/%3E%3Ccircle cx='0' cy='56' r='1.8' fill='%23D4B878' opacity='0.2'/%3E%3Ccircle cx='56' cy='56' r='1.8' fill='%23D4B878' opacity='0.2'/%3E%3C/svg%3E");
+}
+
+.arch-door--right {
+  border-left: 1px solid rgba(185, 154, 91, 0.38);
+  background-image:
+    radial-gradient(circle at 0% 54%, rgba(22, 102, 84, 0.62) 0%, rgba(14, 77, 64, 0.38) 46%, rgba(6, 33, 27, 0.9) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Crect x='14' y='14' width='28' height='28' fill='none' stroke='%23B99A5B' stroke-width='0.9' opacity='0.22'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)' fill='none' stroke='%23D4B878' stroke-width='0.9' opacity='0.22'/%3E%3Ccircle cx='28' cy='28' r='4.5' fill='none' stroke='%23E7C3B5' stroke-width='0.8' opacity='0.2'/%3E%3Ccircle cx='0' cy='0' r='1.8' fill='%23D4B878' opacity='0.2'/%3E%3Ccircle cx='56' cy='0' r='1.8' fill='%23D4B878' opacity='0.2'/%3E%3Ccircle cx='0' cy='56' r='1.8' fill='%23D4B878' opacity='0.2'/%3E%3Ccircle cx='56' cy='56' r='1.8' fill='%23D4B878' opacity='0.2'/%3E%3C/svg%3E");
+}
+
+.opening-overlay.is-opening .arch-door--left {
+  transform: translate3d(-102%, 0, 0);
+}
+
+.opening-overlay.is-opening .arch-door--right {
+  transform: translate3d(102%, 0, 0);
+}
+
+.arch-door__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Fine outer & bottom antique-gold border frame on the doors */
+.arch-door__border {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  pointer-events: none;
+  border-bottom: 1.5px solid rgba(185, 154, 91, 0.5);
+}
+
+.arch-door__border--left {
+  left: 12px;
+  right: 0;
+  border-left: 1.5px solid rgba(185, 154, 91, 0.5);
+}
+
+.arch-door__border--right {
+  left: 0;
+  right: 12px;
+  border-right: 1.5px solid rgba(185, 154, 91, 0.5);
+}
+
+.arch-canopy {
+  position: relative;
+  width: 100%;
+  height: clamp(235px, 44vh, 370px);
+}
+
+/* Dense geometric eight-point star jali lattice clipped strictly to upper spandrel corners */
+.arch-door__spandrel {
+  position: absolute;
+  inset: 0;
+  background-color: #072A22;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 38 38'%3E%3Crect x='7' y='7' width='24' height='24' fill='none' stroke='%23B99A5B' stroke-width='1' opacity='0.64'/%3E%3Crect x='7' y='7' width='24' height='24' transform='rotate(45 19 19)' fill='none' stroke='%23D4B878' stroke-width='1' opacity='0.64'/%3E%3Ccircle cx='19' cy='19' r='3' fill='none' stroke='%23D4B878' stroke-width='0.9' opacity='0.68'/%3E%3Cpath d='M19 0V5M19 33V38M0 19H5M33 19H38' stroke='%23B99A5B' stroke-width='0.8' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+.arch-door__spandrel--left {
+  clip-path: url(#spandrel-left-clip);
+  -webkit-clip-path: url(#spandrel-left-clip);
+}
+
+.arch-door__spandrel--right {
+  clip-path: url(#spandrel-right-clip);
+  -webkit-clip-path: url(#spandrel-right-clip);
+}
+
+.arch-door__cusp {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Hanging Mughal glowing lanterns anchored along the gold arch shoulders */
+.door-lantern {
+  position: absolute;
+  z-index: 2;
+  width: clamp(28px, 7.2vw, 46px);
+  height: auto;
+  pointer-events: none;
+}
+
+.door-lantern--left-outer {
+  left: 4%;
+  top: 72%;
+}
+
+.door-lantern--left-inner {
+  left: 22%;
+  top: 52%;
+}
+
+.door-lantern--right-inner {
+  right: 22%;
+  top: 52%;
+}
+
+.door-lantern--right-outer {
+  right: 4%;
+  top: 72%;
+}
+
+/* Top center Hilal crescent & star pendant (splits cleanly on center seam) */
+.door-pendant {
+  position: absolute;
+  top: 3%;
+  z-index: 2;
+  width: clamp(46px, 12vw, 68px);
+  height: auto;
+  pointer-events: none;
+}
+
+.door-pendant--left {
+  right: 0;
+}
+
+.door-pendant--right {
+  left: 0;
+}
+
+/* Centered bottom Islamic arabesque flourish */
+.door-center-flourish {
+  position: absolute;
+  bottom: 20px;
+  z-index: 2;
+  width: clamp(110px, 32vw, 180px);
+  height: auto;
+  pointer-events: none;
+}
+
+.door-center-flourish--left {
+  right: 0;
+}
+
+.door-center-flourish--right {
+  left: 0;
+}
+
+.door-seam {
+  position: absolute;
+  top: 56%;
+  z-index: 2;
+  width: 7px;
+  height: 46px;
+  margin-top: -23px;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  background: var(--emerald-deep);
+}
+
+.door-seam--left {
+  right: 6px;
+}
+
+.door-seam--right {
+  left: 6px;
+}
+
+.opening-center {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: min(76vw, 316px);
+  display: flex;
+  justify-content: center;
+  transition: opacity 0.38s ease, transform 0.38s ease;
+}
+
+.opening-overlay.is-opening .opening-center {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.opening-seal {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 320 / 250;
+  padding: 27% 13% 11%;
+  border: 0;
+  background: transparent;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.44));
+  color: var(--ivory);
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  font-family: var(--font-body);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.seal-arch-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.opening-seal:hover,
+.opening-seal:focus-visible {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.52));
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+.opening-kicker,
+.opening-title,
+.opening-cta {
+  position: relative;
+  z-index: 1;
+}
+
+.opening-kicker {
+  max-width: 100%;
+  white-space: nowrap;
+  font-size: clamp(0.48rem, 2vw, 0.62rem);
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--blush);
+  text-transform: uppercase;
+}
+
+.opening-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 5vw, 1.72rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--ivory);
+}
+
+.opening-cta {
+  margin-top: 0.3rem;
+  padding: 0.48rem 1.15rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--emerald-deep);
+  font-size: clamp(0.78rem, 3vw, 0.86rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   Main Flow Container & Lantern Canopy
+   ========================================================================== */
+.invite-main {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 0.75rem 3rem;
+}
+
+.lantern-canopy {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 0.5rem;
+  margin-bottom: -1rem;
+  pointer-events: none;
+}
+
+.invite-section {
+  margin-top: 1.5rem;
+}
+
+/* Shared Card & Plaque Surfaces */
+.pointed-card {
+  position: relative;
+  background: var(--ivory);
+  color: var(--ink);
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-arch-top);
+  padding: 2.65rem 1.15rem 1.85rem;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.pointed-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(185, 154, 91, 0.45);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.arch-plaque {
+  position: relative;
+  border: 1.5px solid var(--gold);
+  border-radius: 24px;
+  padding: 2rem 1.15rem;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.arch-plaque--emerald {
+  background: linear-gradient(180deg, #0b4136 0%, #09352c 100%);
+  color: var(--ivory);
+}
+
+.arch-plaque--emerald::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(185, 154, 91, 0.35);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+/* Typography Helpers */
+.section-kicker {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--emerald-soft);
+}
+
+.section-kicker--light {
+  color: var(--blush);
+}
+
+.section-kicker--gold {
+  color: var(--gold-bright);
+}
+
+.section-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 5vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--emerald);
+}
+
+.section-title--light {
+  color: var(--ivory);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 1.1rem;
+}
+
+.orn-line {
+  display: inline-block;
+  flex: 1;
+  max-width: 72px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* ==========================================================================
+   Arabic Text (RTL, Amiri, Still & Unbroken — Never Animated Per-Letter)
+   ========================================================================== */
+.arabic-text {
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: var(--font-arabic);
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+  animation: none !important;
+  transition: none !important;
+}
+
+.arabic-bismillah {
+  font-size: clamp(1.75rem, 6.2vw, 2.55rem);
+  line-height: 1.85;
+  color: var(--ivory-pure);
+}
+
+.arabic-quran {
+  font-size: clamp(1.35rem, 4.8vw, 1.9rem);
+  line-height: 2.1;
+  color: var(--emerald);
+  margin: 0.85rem 0;
+}
+
+.arabic-dua {
+  font-size: clamp(1.5rem, 5.2vw, 2.1rem);
+  line-height: 1.95;
+  color: var(--ivory-pure);
+  margin: 0.65rem 0;
+}
+
+/* ==========================================================================
+   2. BISMILLAH
+   ========================================================================== */
+.bismillah-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.bismillah-subtitle {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  color: var(--blush);
+}
+
+/* ==========================================================================
+   3. QURAN VERSE (Ar-Rum 30:21)
+   ========================================================================== */
+.card-floral-corner {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  pointer-events: none;
+}
+
+.quran-slot-note {
+  margin: 0.65rem auto;
+  max-width: 36ch;
+  padding: 0.65rem 0.9rem;
+  border: 1px dashed var(--gold);
+  border-radius: 10px;
+  background: rgba(185, 154, 91, 0.08);
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+}
+
+.quran-translation {
+  margin: 0.75rem auto 0;
+  max-width: 54ch;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   4. COUPLE & PARENTS
+   ========================================================================== */
+.couple-block {
+  margin: 1rem 0;
+}
+
+.person-block {
+  padding: 0.35rem 0;
+}
+
+.person-name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 5.5vw, 2.2rem);
+  font-weight: 700;
+  color: var(--emerald);
+  line-height: 1.22;
+}
+
+.person-degree {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--emerald-soft);
+}
+
+.person-relation {
+  margin: 0.35rem 0 0;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+.person-parents {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.couple-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0.9rem 0;
+}
+
+.invitation-wording {
+  margin: 1rem auto 0;
+  max-width: 52ch;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   5. NIKAH & WALIMA CARDS + LADIES' SEATING NOTE
+   ========================================================================== */
+.events-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.event-card {
+  padding-top: 2.1rem;
+}
+
+.event-card__arch-cap {
+  margin-bottom: 0.35rem;
+}
+
+.event-card__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--emerald);
+}
+
+.event-card__date {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.event-card__hijri {
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--emerald-soft);
+}
+
+.event-card__divider {
+  width: 64px;
+  height: 1.5px;
+  margin: 0.85rem auto;
+  background: var(--gold);
+}
+
+.event-card__time {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.event-card__venue {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--emerald);
+}
+
+.event-card__address {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.seating-note {
+  margin-top: 1.1rem;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  background: rgba(231, 195, 181, 0.14);
+  text-align: center;
+}
+
+.seating-note__badge {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  background: var(--blush);
+  color: var(--emerald-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.seating-note__text {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ivory);
+}
+
+/* ==========================================================================
+   6. COUNTDOWN TO THE NIKAH
+   ========================================================================== */
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  max-width: 440px;
+  margin: 1rem auto 0;
+}
+
+.countdown-unit {
+  padding: 0.7rem 0.25rem;
+  border: 1px solid var(--gold-soft);
+  border-radius: 12px;
+  background: rgba(248, 244, 233, 0.08);
+}
+
+.countdown-value {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 5.2vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ivory-pure);
+}
+
+.countdown-label {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blush);
+}
+
+.countdown-married {
+  margin: 1rem 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+/* ==========================================================================
+   5. UNVEIL OUR WEDDING DAY: Heart-Shaped Scratch Reveal
+   ========================================================================== */
+.reveal-instruction {
+  margin: 0 auto 1rem;
+  max-width: 40ch;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+.heart-reveal-stage {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 300 / 276;
+  margin: 0 auto;
+  touch-action: none;
+  user-select: none;
+}
+
+.heart-reveal-clip {
+  position: absolute;
+  inset: 0;
+  clip-path: url(#heart-clip);
+  -webkit-clip-path: url(#heart-clip);
+  background: radial-gradient(circle at 50% 42%, #156252 0%, #09352c 88%);
+  overflow: hidden;
+}
+
+.reveal-underlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 23% 15% 24%;
+  text-align: center;
+  color: var(--ivory);
+}
+
+.reveal-underlay__eyebrow {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blush);
+}
+
+.reveal-underlay__date {
+  margin-top: 0.22rem;
+  font-family: var(--font-heading);
+  font-size: clamp(0.86rem, 3.3vw, 1.1rem);
+  line-height: 1.25;
+  color: var(--ivory-pure);
+}
+
+.reveal-underlay__hijri {
+  margin-top: 0.22rem;
+  font-size: clamp(0.72rem, 2.7vw, 0.84rem);
+  color: var(--gold-bright);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.reveal-underlay__time {
+  margin-top: 0.16rem;
+  font-size: clamp(0.7rem, 2.6vw, 0.82rem);
+  color: var(--blush);
+  line-height: 1.25;
+}
+
+.heart-scratch-canvas {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  transition: opacity 0.45s ease;
+}
+
+.heart-scratch-canvas.is-revealed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.heart-frame-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.reveal-fallback-btn {
+  margin-top: 0.95rem;
+}
+
+/* ==========================================================================
+   8. VENUE WITH MAP & GET DIRECTIONS
+   ========================================================================== */
+.venue-address {
+  margin: 0 0 1.1rem;
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+.venue-map-frame {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  margin-bottom: 1.15rem;
+  border: 1.5px solid var(--gold);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e9e4d6;
+}
+
+.venue-map-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.venue-map-fallback {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   9. CLOSING DUA & ACTIONS
+   ========================================================================== */
+.closing-flowers {
+  margin-bottom: 0.35rem;
+}
+
+.closing-dua-translation {
+  margin: 0.5rem auto 1.25rem;
+  max-width: 48ch;
+  font-size: 0.94rem;
+  color: var(--blush);
+}
+
+.closing-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: stretch;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+/* Buttons */
+.btn-emerald,
+.btn-gold,
+.btn-ivory,
+.btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-emerald {
+  border: 1.5px solid var(--emerald);
+  background: var(--emerald);
+  color: var(--ivory);
+}
+
+.btn-emerald:hover,
+.btn-emerald:focus-visible {
+  background: var(--emerald-soft);
+}
+
+.btn-gold {
+  border: 1.5px solid var(--gold);
+  background: var(--gold);
+  color: var(--emerald-deep);
+}
+
+.btn-gold:hover,
+.btn-gold:focus-visible {
+  background: var(--gold-bright);
+}
+
+.btn-ivory {
+  border: 1.5px solid var(--ivory);
+  background: var(--ivory);
+  color: var(--emerald-deep);
+}
+
+.btn-ivory:hover,
+.btn-ivory:focus-visible {
+  background: var(--blush);
+  border-color: var(--blush);
+}
+
+.btn-outline-gold {
+  border: 1.5px solid var(--gold);
+  background: transparent;
+  color: var(--emerald);
+}
+
+.btn-outline-gold:hover,
+.btn-outline-gold:focus-visible {
+  background: rgba(185, 154, 91, 0.14);
+}
+
+.btn-emerald:active,
+.btn-gold:active,
+.btn-ivory:active,
+.btn-outline-gold:active {
+  transform: scale(0.98);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Desktop)
+   ========================================================================== */
+@media (min-width: 560px) {
+  .invite-main {
+    padding: 0 1.25rem 3.5rem;
+  }
+
+  .pointed-card {
+    padding: 3rem 2rem 2.25rem;
+  }
+
+  .countdown-grid {
+    gap: 0.8rem;
+  }
+
+  .closing-actions {
+    flex-direction: row;
+    max-width: 440px;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 680px) {
+  .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .venue-map-frame {
+    height: 260px;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Preference
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .arch-door,
+  .opening-overlay,
+  .opening-center,
+  .heart-scratch-canvas,
+  .mute-btn {
+    transition: none !important;
+  }
+}
